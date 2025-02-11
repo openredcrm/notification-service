@@ -1,6 +1,4 @@
 import { TypeOrmModuleOptions } from '@nestjs/typeorm';
-import { User } from '../user/entities/user.entity';
-import { Staff } from '../staffs/entities/staff.entity';
 import { ConfigService } from '@nestjs/config';
 
 export const typeOrmConfig = (
@@ -12,7 +10,7 @@ export const typeOrmConfig = (
   username: configService.get('DB_USERNAME'),
   password: configService.get('DB_PASSWORD'),
   database: configService.get('DB_DATABASE'),
-  entities: [User, Staff],
+  autoLoadEntities: true,
   synchronize: false,
   logging: true,
 });

@@ -5,7 +5,6 @@ import {
   ManyToOne,
   JoinColumn,
 } from 'typeorm';
-import { Staff } from '../../staffs/entities/staff.entity';
 
 @Entity()
 export class User {
@@ -14,10 +13,6 @@ export class User {
 
   @Column()
   staff_id: string;
-
-  @ManyToOne(() => Staff)
-  @JoinColumn({ name: 'staff_id' })
-  staff: Staff;
 
   @Column({ length: 60, unique: true })
   username: string;
